@@ -1,0 +1,33 @@
+{
+  "format_version": "1.20.0",
+  "min_engine_version": [1, 20, 0],
+  "minecraft:entity": {
+    "description": {
+      "identifier": "httyd:night_fury",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "runtime_identifier": "minecraft:bat"
+    },
+    "components": {
+      "minecraft:type_family": { "family": ["dragon", "mob", "httyd_dragon", "httyd_alpha"] },
+      "minecraft:health": { "value": 300, "max": 300 },
+      "minecraft:movement": { "value": 0.14 },
+      "minecraft:collision_box": { "width": 3.2, "height": 3.6 },
+      "minecraft:physics": {},
+      "minecraft:breathable": { "total_supply": 15, "suffocate_time": 0 },
+      "minecraft:attack": { "damage": 30 },
+      "minecraft:behavior.melee_attack": { "priority": 2, "speed_multiplier": 1.2 },
+      "minecraft:behavior.random_fly": { "priority": 3, "speed_multiplier": 1.0 },
+      "minecraft:behavior.nearest_attackable_target": {
+        "priority": 1,
+        "must_see": true,
+        "entity_types": [{ "filters": { "test": "is_family", "subject": "other", "value": "monster" } }]
+      },
+      "minecraft:flying_speed": { "value": 0.09 },
+      "minecraft:knockback_resistance": { "value": 1.0 },
+      "minecraft:scale": { "value": 3.0 },
+      "minecraft:follow_range": { "value": 64 },
+      "minecraft:experience_reward": { "on_death": "query.last_hit_by_player ? 120 : 0" }
+    }
+  }
+}

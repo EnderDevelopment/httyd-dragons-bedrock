@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.0",
+  "min_engine_version": [1, 20, 0],
+  "minecraft:entity": {
+    "description": { "identifier": "httyd:rumblehorn", "is_spawnable": true, "is_summonable": true, "runtime_identifier": "minecraft:bat" },
+    "components": {
+      "minecraft:type_family": { "family": ["dragon", "mob"] },
+      "minecraft:health": { "value": 160, "max": 160 },
+      "minecraft:movement": { "value": 0.07 },
+      "minecraft:collision_box": { "width": 1.7, "height": 1.8 },
+      "minecraft:physics": {},
+      "minecraft:attack": { "damage": 15 },
+      "minecraft:behavior.melee_attack": { "priority": 2, "speed_multiplier": 1.3 },
+      "minecraft:behavior.random_fly": { "priority": 3 },
+      "minecraft:behavior.nearest_attackable_target": { "priority": 1, "must_see": true, "entity_types": [{ "filters": { "test": "is_family", "subject": "other", "value": "monster" } }] },
+      "minecraft:flying_speed": { "value": 0.05 },
+      "minecraft:knockback_resistance": { "value": 0.8 }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "httyd:light_fury",
+      "materials": {"default": "entity_alphatest"},
+      "textures": {"default": "textures/entity/dragons/light_fury"},
+      "geometry": {"default": "geometry.httyd_dragon"},
+      "animations": {
+        "idle": "animation.httyd_dragon.idle",
+        "fly": "animation.httyd_dragon.fly",
+        "walk": "animation.httyd_dragon.walk",
+        "roar": "animation.httyd_dragon.roar"
+      },
+      "scripts": {
+        "animate": [
+          "roar",
+          {"fly": "query.is_riding || query.is_in_world && !query.is_on_ground"},
+          {"walk": "query.is_on_ground && query.modified_move_speed > 0.1"},
+          {"idle": "query.is_on_ground && query.modified_move_speed < 0.1"}
+        ]
+      },
+      "render_controllers": ["controller.render.httyd_dragon"]
+    }
+  }
+}

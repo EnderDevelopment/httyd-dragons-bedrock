@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.0",
+  "min_engine_version": [1, 20, 0],
+  "minecraft:entity": {
+    "description": { "identifier": "httyd:hideous_zippleback", "is_spawnable": true, "is_summonable": true, "runtime_identifier": "minecraft:bat" },
+    "components": {
+      "minecraft:type_family": { "family": ["dragon", "mob"] },
+      "minecraft:health": { "value": 150, "max": 150 },
+      "minecraft:movement": { "value": 0.055 },
+      "minecraft:collision_box": { "width": 1.8, "height": 1.7 },
+      "minecraft:physics": {},
+      "minecraft:attack": { "damage": 11 },
+      "minecraft:behavior.melee_attack": { "priority": 2 },
+      "minecraft:behavior.random_fly": { "priority": 3 },
+      "minecraft:behavior.nearest_attackable_target": { "priority": 1, "must_see": true, "entity_types": [{ "filters": { "test": "is_family", "subject": "other", "value": "monster" } }] },
+      "minecraft:flying_speed": { "value": 0.045 },
+      "minecraft:knockback_resistance": { "value": 0.7 }
+    }
+  }
+}

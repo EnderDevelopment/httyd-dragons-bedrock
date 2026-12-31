@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.0",
+  "min_engine_version": [1, 20, 0],
+  "minecraft:entity": {
+    "description": { "identifier": "httyd:deadly_nadder", "is_spawnable": true, "is_summonable": true, "runtime_identifier": "minecraft:bat" },
+    "components": {
+      "minecraft:type_family": { "family": ["dragon", "mob"] },
+      "minecraft:health": { "value": 100, "max": 100 },
+      "minecraft:movement": { "value": 0.08 },
+      "minecraft:collision_box": { "width": 1.2, "height": 1.4 },
+      "minecraft:physics": {},
+      "minecraft:attack": { "damage": 10 },
+      "minecraft:behavior.melee_attack": { "priority": 2, "speed_multiplier": 1.1 },
+      "minecraft:behavior.random_fly": { "priority": 3 },
+      "minecraft:behavior.nearest_attackable_target": { "priority": 1, "must_see": true, "entity_types": [{ "filters": { "test": "is_family", "subject": "other", "value": "monster" } }] },
+      "minecraft:flying_speed": { "value": 0.05 },
+      "minecraft:knockback_resistance": { "value": 0.4 }
+    }
+  }
+}

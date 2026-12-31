@@ -1,0 +1,27 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:animation_controllers": {
+    "controller.animation.httyd_dragon": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": [
+            { "idle": "!query.is_riding && query.ground_speed <= 0.1" },
+            { "walk": "query.ground_speed > 0.1" }
+          ],
+          "transitions": [
+            { "flying": "!query.is_on_ground" }
+          ],
+          "blend_transition": 0.3
+        },
+        "flying": {
+          "animations": ["fly"],
+          "transitions": [
+            { "default": "query.is_on_ground" }
+          ],
+          "blend_transition": 0.3
+        }
+      }
+    }
+  }
+}
